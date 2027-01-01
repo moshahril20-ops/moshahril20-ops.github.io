@@ -242,10 +242,90 @@ footer{
 
 <button id="horrorSoundBtn">👻 PLAY SOUND</button>
 
+
 <script>
-let audioCtx;
-let oscillators = [];
-let playing = false;
+let horrorAudio;
+let horrorNodes = [];
+let isPlaying = false;
+
+const soundButton = document.getElementById("horrorSoundBtn");
+
+function startHorrorMusic() {
+  const ctx = horrorAudio;
+  const master = ctx.createGain();
+  master.gain.value = 0.7;
+  master.connect(ctx.destination);
+
+  // Bunyi dengungan gelap
+  [55, 82.4, 110, 164.8].forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = i === 3 ? "triangle" : "sawtooth";
+    osc.frequency.value = freq;
+    gain.gain.value = i === 3 ? 0.035 : 0.045;
+
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start();
+
+    horrorNodes.push(osc);
+  });
+
+  // Bunyi angin misteri
+  const length = ctx.sampleRate * 3;
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+  noise.loop = true;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = 450;
+
+  const windGain = ctx.createGain();
+  windGain.gain.value = 0.12;
+
+  noise.connect(filter);
+  filter.connect(windGain);
+  windGain.connect(master);
+  noise.start();
+
+  horrorNodes.push(noise);
+  horrorNodes.push(master);
+}
+
+soundButton.addEventListener("click", async () => {
+  if (!horrorAudio) {
+    horrorAudio = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  await horrorAudio.resume();
+
+  if (!isPlaying) {
+    startHorrorMusic();
+    isPlaying = true;
+    soundButton.textContent = "🔇 STOP SOUND";
+  } else {
+    horrorNodes.forEach(node => {
+      try { node.stop(); } catch(e) {}
+    });
+
+    horrorNodes = [];
+    isPlaying = false;
+    soundButton.textContent = "👻 PLAY SOUND";
+  }
+});
+</script>
+
 
 const btn = document.getElementById("horrorSoundBtn");
 
