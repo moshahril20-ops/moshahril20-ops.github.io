@@ -11,8 +11,8 @@
 crossorigin="anonymous"></script>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9741412437677012"
-     crossorigin="anonymous"></script>
- 
+crossorigin="anonymous"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -139,6 +139,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -217,156 +218,10 @@ footer{
 <a href="https://araplhn.org/4/37d4a83f7b116bed4a3fcc568979dbcc" target="_blank" rel="noopener">
   Lihat Tawaran
 </a>
- 
- <script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
- 
- <script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
 
+<script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
 
-<style>
-#horrorSoundBtn {
-  position: fixed;
-  bottom: 20px;
-  right: 16px;
-  z-index: 9999;
-  background: #171323;
-  color: #fff;
-  border: 1px solid #8b75ad;
-  padding: 13px 19px;
-  border-radius: 30px;
-  font-size: 14px;
-  cursor: pointer;
-  box-shadow: 0 0 18px #754b9b66;
-}
-</style>
+<script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
 
-<button id="horrorSoundBtn">👻 PLAY SOUND</button>
-
-
-<script>
-let horrorAudio;
-let horrorNodes = [];
-let isPlaying = false;
-
-const soundButton = document.getElementById("horrorSoundBtn");
-
-function startHorrorMusic() {
-  const ctx = horrorAudio;
-  const master = ctx.createGain();
-  master.gain.value = 0.7;
-  master.connect(ctx.destination);
-
-  // Bunyi dengungan gelap
-  [55, 82.4, 110, 164.8].forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = i === 3 ? "triangle" : "sawtooth";
-    osc.frequency.value = freq;
-    gain.gain.value = i === 3 ? 0.035 : 0.045;
-
-    osc.connect(gain);
-    gain.connect(master);
-    osc.start();
-
-    horrorNodes.push(osc);
-  });
-
-  // Bunyi angin misteri
-  const length = ctx.sampleRate * 3;
-  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-
-  for (let i = 0; i < length; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = "lowpass";
-  filter.frequency.value = 450;
-
-  const windGain = ctx.createGain();
-  windGain.gain.value = 0.12;
-
-  noise.connect(filter);
-  filter.connect(windGain);
-  windGain.connect(master);
-  noise.start();
-
-  horrorNodes.push(noise);
-  horrorNodes.push(master);
-}
-
-soundButton.addEventListener("click", async () => {
-  if (!horrorAudio) {
-    horrorAudio = new (
-      window.AudioContext || window.webkitAudioContext
-    )();
-  }
-
-  await horrorAudio.resume();
-
-  if (!isPlaying) {
-    startHorrorMusic();
-    isPlaying = true;
-    soundButton.textContent = "🔇 STOP SOUND";
-  } else {
-    horrorNodes.forEach(node => {
-      try { node.stop(); } catch(e) {}
-    });
-
-    horrorNodes = [];
-    isPlaying = false;
-    soundButton.textContent = "👻 PLAY SOUND";
-  }
-});
-</script>
-
-
-const btn = document.getElementById("horrorSoundBtn");
-
-btn.addEventListener("click", async () => {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext ||
-      window.webkitAudioContext)();
-  }
-
-  if (audioCtx.state === "suspended") {
-    await audioCtx.resume();
-  }
-
-  if (!playing) {
-    [45, 48, 53].forEach((freq, i) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.value = freq;
-
-      gain.gain.value = 0.025;
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-
-      oscillators.push(osc);
-    });
-
-    playing = true;
-    btn.textContent = "🔇 STOP SOUND";
-  } else {
-    oscillators.forEach(o => o.stop());
-    oscillators = [];
-    playing = false;
-    btn.textContent = "👻 PLAY SOUND";
-  }
-});
-</script>
-
-     
 </body>
 </html>
