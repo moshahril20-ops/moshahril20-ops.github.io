@@ -1,143 +1,222 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DI SEBALIK MALAM | Kisah Misteri</title>
-<meta name="description" content="Selami dunia kisah seram, misteri dan rahsia gelap DI SEBALIK MALAM.">
+
+<title>DI SEBALIK MALAM | Kisah Seram & Misteri</title>
+<meta name="description" content="Masuki dunia kisah seram, misteri dan rahsia gelap. Baca koleksi cerita seram Bahasa Melayu di DI SEBALIK MALAM.">
+<meta name="theme-color" content="#080808">
 
 <!-- GOOGLE ADSENSE -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4518504646922339" crossorigin="anonymous"></script>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9741412437677012" crossorigin="anonymous"></script>
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#050507;
- color:#eee;
- font-family:Georgia,serif;
- overflow-x:hidden;
+* {
+  box-sizing: border-box;
 }
-body:before{
- content:"";
- position:fixed;inset:0;
- background:
- radial-gradient(circle at 75% 20%,#41090966,transparent 40%),
- linear-gradient(#050507aa,#000000e8);
- pointer-events:none;z-index:-1;
+
+html {
+  scroll-behavior: smooth;
 }
-header{
- display:flex;justify-content:space-between;
- align-items:center;padding:20px 7%;
- background:#080808e8;
- border-bottom:1px solid #8c0000;
- position:sticky;top:0;z-index:10;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080808;
+  color: #eee;
 }
-.logo{font-size:25px;font-weight:bold;color:#eee}
-.logo span{color:#f00}
-nav a{
- color:#ccc;text-decoration:none;
- margin-left:20px;font-size:14px;
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: #101010;
+  border-bottom: 1px solid #681010;
 }
-nav a:hover{color:red}
-.hero{
- min-height:590px;
- display:flex;align-items:center;
- padding:70px 8%;
- position:relative;overflow:hidden;
- background:
- radial-gradient(ellipse at 75% 35%,#3a151b 0%,transparent 40%),
- linear-gradient(90deg,#030304 10%,#0d080b 55%,#020203);
+
+.logo {
+  color: #e32626;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
-.moon{
- position:absolute;right:13%;top:60px;
- width:200px;height:200px;border-radius:50%;
- background:radial-gradient(circle,#ff7777,#d00 60%,#5b0000);
- box-shadow:0 0 50px #e0000080;
- animation:glow 4s infinite alternate;
+
+.logo span {
+  color: white;
 }
-.moon:after{
- content:"";position:absolute;
- width:100%;height:100%;border-radius:50%;
- background:#100b10;
- transform:translate(35px,-15px);
+
+nav {
+  margin-top: 15px;
 }
-.forest{
- position:absolute;bottom:0;left:0;width:100%;
- height:180px;
- background:linear-gradient(transparent,#020203),
- repeating-linear-gradient(80deg,transparent 0 45px,#030304 46px 60px);
- clip-path:polygon(0 60%,10% 25%,18% 60%,30% 10%,42% 65%,55% 20%,67% 60%,80% 10%,92% 65%,100% 30%,100% 100%,0 100%);
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 13px;
 }
-.hero-content{z-index:2;max-width:650px}
-.tag{color:#ff3434;letter-spacing:5px;font-size:12px}
-h1{
- font-size:clamp(48px,9vw,100px);
- line-height:.95;margin:25px 0;
- text-shadow:0 0 20px #c00;
+
+nav a:hover {
+  color: #ff3333;
 }
-h1 span{color:#e00000}
-.hero p{font-size:18px;color:#ccc;line-height:1.8}
-.btn{
- display:inline-block;margin-top:30px;
- background:#b90000;color:white;
- padding:16px 30px;border:1px solid red;
- text-decoration:none;font-weight:bold;
- box-shadow:0 0 20px #c0000066;
- transition:.3s;
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+  background:
+    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.92)),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
 }
-.btn:hover{background:red;transform:scale(1.04)}
-.features{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:15px;padding:35px 6%;
+
+.hero-content {
+  max-width: 700px;
 }
-.feature{
- background:#101012;border:1px solid #3d1717;
- padding:25px 12px;text-align:center;
- box-shadow:inset 0 0 20px #200000;
+
+.hero h1 {
+  font-size: 42px;
+  color: #e32626;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px #700000;
 }
-.feature .icon{font-size:32px;color:red}
-.feature h3{margin:12px 0;color:#eee}
-.feature p{font-size:13px;color:#aaa}
-section{padding:55px 8%}
-.section-title{
- color:#f22;font-size:34px;margin-bottom:20px;
- text-shadow:0 0 12px #900;
+
+.hero p {
+  color: #ccc;
+  line-height: 1.8;
+  font-size: 16px;
 }
-.synopsis{
- display:grid;grid-template-columns:2fr 1fr;
- gap:30px;align-items:center;
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 28px;
+  background: #a90000;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: .3s;
 }
-.synopsis p{line-height:1.9;color:#bbb}
-.box{
- border:1px solid #700;
- background:linear-gradient(145deg,#180909,#050505);
- padding:30px;text-align:center;
- box-shadow:0 0 25px #65000033;
+
+.button:hover {
+  background: #e32626;
+  transform: translateY(-3px);
 }
-.box h3{color:#f33;margin-bottom:12px}
-footer{
- text-align:center;padding:25px;
- border-top:1px solid #900;
- color:#888;font-size:13px;
+
+section {
+  padding: 55px 20px;
+  max-width: 1000px;
+  margin: auto;
 }
-@keyframes glow{
- from{box-shadow:0 0 30px #d0000055}
- to{box-shadow:0 0 80px #f00000aa}
+
+.section-title {
+  text-align: center;
+  color: #e32626;
+  font-size: 25px;
+  margin-bottom: 15px;
 }
-@media(max-width:700px){
- header{flex-direction:column;gap:15px}
- nav a{margin:0 8px}
- .hero{min-height:530px;padding:55px 7%}
- .moon{width:130px;height:130px;right:10%;top:50px}
- .features{grid-template-columns:repeat(2,1fr);padding:20px 5%}
- .synopsis{grid-template-columns:1fr}
+
+.line {
+  width: 65px;
+  height: 3px;
+  background: #a90000;
+  margin: 15px auto 30px;
 }
-@media(max-width:420px){
- .features{grid-template-columns:1fr}
+
+.about {
+  text-align: center;
+  color: #aaa;
+  line-height: 1.9;
+  max-width: 750px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #141414;
+  border: 1px solid #292020;
+  padding: 25px 20px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.card .symbol {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #e32626;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.read-section {
+  text-align: center;
+  background: #101010;
+  border-top: 1px solid #291010;
+  border-bottom: 1px solid #291010;
+}
+
+.read-section p {
+  color: #aaa;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 30px 15px;
+  text-align: center;
+  background: #050505;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: #b71919;
+}
+
+.music-btn {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 100;
+  border: 1px solid #a90000;
+  background: #171717;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .hero {
+    min-height: 460px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  nav a {
+    margin: 0 6px;
+  }
 }
 </style>
 </head>
@@ -145,136 +224,144 @@ footer{
 <body>
 
 <header>
- <div class="logo">DI SEBALIK <span>MALAM</span></div>
- <nav>
-  <a href="#utama">Utama</a>
-  <a href="#cerita">Cerita</a>
-  <a href="#kategori">Kategori</a>
-  <a href="#tentang">Tentang</a>
- </nav>
+  <div class="logo">DI SEBALIK <span>MALAM</span></div>
+
+  <nav>
+    <a href="#utama">UTAMA</a>
+    <a href="#tentang">TENTANG</a>
+    <a href="#kategori">KATEGORI</a>
+    <a href="#baca">BACA CERITA</a>
+  </nav>
 </header>
 
+<main>
+
 <div class="hero" id="utama">
- <div class="moon"></div>
- <div class="forest"></div>
- <div class="hero-content">
-  <div class="tag">SELAMAT DATANG KE DUNIA MISTERI</div>
-  <h1>DI SEBALIK<br><span>MALAM</span></h1>
-  <p>Sebuah kisah misteri, seram dan penuh rahsia yang tersembunyi di balik kegelapan. Beranikah anda mengetahui apa yang sebenarnya berlaku?</p>
+  <div class="hero-content">
+    <h1>DI SEBALIK MALAM</h1>
 
-  <a class="btn" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">📖 BACA CERITA →</a>
- </div>
-</div>
+    <p>
+      Ada kisah yang tidak sepatutnya diceritakan.
+      Ada rahsia yang lebih baik dibiarkan terkubur.
+      Namun, apabila malam semakin sunyi...
+      sesuatu mungkin sedang memerhatikan anda.
+    </p>
 
-<div class="features" id="kategori">
- <div class="feature">
-  <div class="icon">📖</div>
-  <h3>Kisah Menarik</h3>
-  <p>Cerita penuh emosi dan kejutan.</p>
- </div>
- <div class="feature">
-  <div class="icon">☠</div>
-  <h3>Suasana Seram</h3>
-  <p>Membawa anda ke dunia misteri.</p>
- </div>
- <div class="feature">
-  <div class="icon">★</div>
-  <h3>Kualiti Terbaik</h3>
-  <p>Kisah original yang menarik.</p>
- </div>
- <div class="feature">
-  <div class="icon">♛</div>
-  <h3>Sentiasa Update</h3>
-  <p>Kisah baru menanti anda.</p>
- </div>
-</div>
-
-<section id="cerita">
- <div class="synopsis">
-  <div>
-   <h2 class="section-title">Sinopsis</h2>
-   <p>Apabila malam tiba, segala yang tersembunyi mula terungkap...</p>
-   <p><b style="color:#f22">DI SEBALIK MALAM</b> membawa anda menyelami kisah penuh misteri, di mana kebenaran sering kali lebih menakutkan daripada kebohongan.</p>
-
-   <a class="btn" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">BACA SEKARANG →</a>
+    <a class="button" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">
+      📖 BACA CERITA SEKARANG
+    </a>
   </div>
-
-  <div class="box">
-   <h3>🌑 Jangan lepaskan kisah ini!</h3>
-   <p>Setiap rahsia mempunyai kebenaran. Setiap malam menyimpan misteri.</p>
-
-   <a class="btn" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">MULA MEMBACA</a>
-  </div>
- </div>
-</section>
+</div>
 
 <section id="tentang">
- <h2 class="section-title">Tentang Kami</h2>
- <p style="color:#aaa;line-height:1.8">
- DI SEBALIK MALAM ialah laman kisah misteri dan seram untuk pembaca yang sukakan cerita penuh debaran, rahsia dan kejutan.
- </p>
+  <h2 class="section-title">SELAMAT DATANG</h2>
+  <div class="line"></div>
+
+  <p class="about">
+    Selamat datang ke DI SEBALIK MALAM, sebuah dunia yang
+    menghimpunkan kisah seram, misteri dan kejadian aneh.
+    Bersedia untuk menyelami cerita yang akan membuatkan
+    anda berfikir dua kali sebelum tidur.
+  </p>
 </section>
 
+<section id="kategori">
+  <h2 class="section-title">DUNIA MISTERI</h2>
+  <div class="line"></div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="symbol">👻</div>
+      <h3>KISAH SERAM</h3>
+      <p>
+        Kisah gangguan misteri, makhluk halus dan kejadian
+        menyeramkan yang menguji keberanian.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🌑</div>
+      <h3>MISTERI GELAP</h3>
+      <p>
+        Rahsia tersembunyi, kehilangan aneh dan kejadian
+        yang sukar dijelaskan.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🕯️</div>
+      <h3>KISAH MALAM</h3>
+      <p>
+        Cerita yang membawa anda ke tempat sunyi,
+        rumah kosong dan lorong yang menakutkan.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="read-section" id="baca">
+  <h2 class="section-title">BERANI UNTUK MEMBACA?</h2>
+
+  <div class="line"></div>
+
+  <p>
+    Jangan biarkan rasa ingin tahu menguasai diri.
+    Mulakan perjalanan anda dan temui kisah-kisah
+    yang menanti di sebalik malam.
+  </p>
+
+  <a class="button" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">
+    MULA MEMBACA →
+  </a>
+</section>
+
+</main>
+
 <footer>
- © 2027 DI SEBALIK MALAM · Semua Hak Cipta Terpelihara
- <br><br>
- Dibina dengan ❤️ oleh Mosharil20-ops
+  <strong>DI SEBALIK MALAM</strong>
+  <br>
+  Kisah Seram • Misteri • Rahsia Gelap
+  <br><br>
+  © 2027 DI SEBALIK MALAM. Hak cipta terpelihara.
 </footer>
 
-<!-- PAUTAN IKLAN -->
-<a href="https://araplhn.org/4/37d4a83f7b116bed4a3fcc568979dbcc" target="_blank" rel="noopener">
- Lihat Tawaran
-</a>
-
-<!-- IKLAN ADSTERRA -->
-<script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
-
-<script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
-
-<!-- BUTANG MUZIK -->
-<style>
-#musicToggle {
- position:fixed;
- bottom:20px;
- right:16px;
- z-index:9999;
- background:#850000;
- color:white;
- border:1px solid red;
- padding:13px 22px;
- border-radius:30px;
- font-size:14px;
- font-weight:bold;
- cursor:pointer;
- box-shadow:0 0 18px #ff000066;
-}
-</style>
-
-<audio id="backgroundMusic" loop preload="none">
- <source src="/horror.mp3" type="audio/mpeg">
+<!-- MUZIK LATAR -->
+<audio id="backgroundMusic" loop>
+  <source src="/horror.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicToggle" type="button">🔊 MUSIC ON</button>
+<button class="music-btn" id="musicButton">
+  🔊 Muzik
+</button>
 
 <script>
 const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicToggle");
+const musicButton = document.getElementById("musicButton");
 
-musicButton.addEventListener("click", async function() {
- if (music.paused) {
-  try {
-   await music.play();
-   musicButton.textContent = "🔇 MUSIC OFF";
-  } catch (error) {
-   alert("Muzik tidak dapat dimainkan. Sila periksa fail horror.mp3.");
+let playing = false;
+
+musicButton.addEventListener("click", function() {
+  if (!playing) {
+    music.play().then(function() {
+      playing = true;
+      musicButton.textContent = "🔇 Senyapkan";
+    }).catch(function() {
+      musicButton.textContent = "Cuba lagi";
+    });
+  } else {
+    music.pause();
+    playing = false;
+    musicButton.textContent = "🔊 Muzik";
   }
- } else {
-  music.pause();
-  music.currentTime = 0;
-  musicButton.textContent = "🔊 MUSIC ON";
- }
 });
 </script>
+
+<!-- ADSTERRA -->
+<script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
+
+<script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
 
 </body>
 </html>
