@@ -221,6 +221,72 @@ footer{
  <script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
  
  <script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
- 
+
+
+<style>
+#horrorSoundBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 9999;
+  background: #171323;
+  color: #fff;
+  border: 1px solid #8b75ad;
+  padding: 13px 19px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 18px #754b9b66;
+}
+</style>
+
+<button id="horrorSoundBtn">👻 PLAY SOUND</button>
+
+<script>
+let audioCtx;
+let oscillators = [];
+let playing = false;
+
+const btn = document.getElementById("horrorSoundBtn");
+
+btn.addEventListener("click", async () => {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext ||
+      window.webkitAudioContext)();
+  }
+
+  if (audioCtx.state === "suspended") {
+    await audioCtx.resume();
+  }
+
+  if (!playing) {
+    [45, 48, 53].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.value = freq;
+
+      gain.gain.value = 0.025;
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+
+      oscillators.push(osc);
+    });
+
+    playing = true;
+    btn.textContent = "🔇 STOP SOUND";
+  } else {
+    oscillators.forEach(o => o.stop());
+    oscillators = [];
+    playing = false;
+    btn.textContent = "👻 PLAY SOUND";
+  }
+});
+</script>
+
+     
 </body>
 </html>
