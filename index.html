@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -7,11 +6,10 @@
 <title>DI SEBALIK MALAM | Kisah Misteri</title>
 <meta name="description" content="Selami dunia kisah seram, misteri dan rahsia gelap DI SEBALIK MALAM.">
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4518504646922339"
-crossorigin="anonymous"></script>
+<!-- GOOGLE ADSENSE -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4518504646922339" crossorigin="anonymous"></script>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9741412437677012"
-crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9741412437677012" crossorigin="anonymous"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -137,42 +135,9 @@ footer{
  .features{grid-template-columns:repeat(2,1fr);padding:20px 5%}
  .synopsis{grid-template-columns:1fr}
 }
-
- #storyFrame {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  z-index: 9000;
-  background: #090b10;
+@media(max-width:420px){
+ .features{grid-template-columns:1fr}
 }
-
-#backHome {
-  display: none;
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 10000;
-  background: #850000;
-  color: white;
-  border: 1px solid red;
-  border-radius: 20px;
-  padding: 10px 16px;
-  font-weight: bold;
-}
- .art {
-  height: 160px;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
-  text-shadow: 0 2px 8px #000;
- }
 </style>
 </head>
 
@@ -195,7 +160,8 @@ footer{
   <div class="tag">SELAMAT DATANG KE DUNIA MISTERI</div>
   <h1>DI SEBALIK<br><span>MALAM</span></h1>
   <p>Sebuah kisah misteri, seram dan penuh rahsia yang tersembunyi di balik kegelapan. Beranikah anda mengetahui apa yang sebenarnya berlaku?</p>
-  <a class="btn" href="/DISEBALIKMALAM/">📖 BACA CERITA →</a>
+
+  <a class="btn" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">📖 BACA CERITA →</a>
  </div>
 </div>
 
@@ -228,12 +194,15 @@ footer{
    <h2 class="section-title">Sinopsis</h2>
    <p>Apabila malam tiba, segala yang tersembunyi mula terungkap...</p>
    <p><b style="color:#f22">DI SEBALIK MALAM</b> membawa anda menyelami kisah penuh misteri, di mana kebenaran sering kali lebih menakutkan daripada kebohongan.</p>
-   <a class="btn" href="/DISEBALIKMALAM/">BACA SEKARANG →</a>
+
+   <a class="btn" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">BACA SEKARANG →</a>
   </div>
+
   <div class="box">
    <h3>🌑 Jangan lepaskan kisah ini!</h3>
    <p>Setiap rahsia mempunyai kebenaran. Setiap malam menyimpan misteri.</p>
-   <a class="btn" href="/DISEBALIKMALAM/">MULA MEMBACA</a>
+
+   <a class="btn" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">MULA MEMBACA</a>
   </div>
  </div>
 </section>
@@ -246,40 +215,42 @@ footer{
 </section>
 
 <footer>
- © 2026 DI SEBALIK MALAM · Semua Hak Cipta Terpelihara
+ © 2027 DI SEBALIK MALAM · Semua Hak Cipta Terpelihara
  <br><br>
  Dibina dengan ❤️ oleh Mosharil20-ops
 </footer>
 
+<!-- PAUTAN IKLAN -->
 <a href="https://araplhn.org/4/37d4a83f7b116bed4a3fcc568979dbcc" target="_blank" rel="noopener">
-  Lihat Tawaran
+ Lihat Tawaran
 </a>
 
+<!-- IKLAN ADSTERRA -->
 <script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
 
 <script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
 
-
+<!-- BUTANG MUZIK -->
 <style>
 #musicToggle {
-  position: fixed;
-  bottom: 20px;
-  right: 16px;
-  z-index: 9999;
-  background: #850000;
-  color: white;
-  border: 1px solid red;
-  padding: 13px 22px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 0 18px #ff000066;
+ position:fixed;
+ bottom:20px;
+ right:16px;
+ z-index:9999;
+ background:#850000;
+ color:white;
+ border:1px solid red;
+ padding:13px 22px;
+ border-radius:30px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 0 18px #ff000066;
 }
 </style>
 
 <audio id="backgroundMusic" loop preload="none">
-  <source src="/horror.mp3" type="audio/mpeg">
+ <source src="/horror.mp3" type="audio/mpeg">
 </audio>
 
 <button id="musicToggle" type="button">🔊 MUSIC ON</button>
@@ -289,46 +260,20 @@ const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicToggle");
 
 musicButton.addEventListener("click", async function() {
-  if (music.paused) {
-    try {
-      await music.play();
-      musicButton.textContent = "🔇 MUSIC OFF";
-    } catch (error) {
-      alert("Muzik tidak dapat dimainkan. Sila periksa fail horror.mp3.");
-    }
-  } else {
-    music.pause();
-    music.currentTime = 0;
-    musicButton.textContent = "🔊 MUSIC ON";
+ if (music.paused) {
+  try {
+   await music.play();
+   musicButton.textContent = "🔇 MUSIC OFF";
+  } catch (error) {
+   alert("Muzik tidak dapat dimainkan. Sila periksa fail horror.mp3.");
   }
+ } else {
+  music.pause();
+  music.currentTime = 0;
+  musicButton.textContent = "🔊 MUSIC ON";
+ }
 });
 </script>
 
- <iframe id="storyFrame" src="about:blank"></iframe>
-
-<button id="backHome" onclick="closeStory()">
-  ← KEMBALI
-</button>
-
-<script>
-const storyFrame = document.getElementById("storyFrame");
-const backHome = document.getElementById("backHome");
-
-document.querySelectorAll('a[href="/DISEBALIKMALAM/"]').forEach(link => {
-  link.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    storyFrame.src = "https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita";
-    storyFrame.style.display = "block";
-    backHome.style.display = "block";
-  });
-});
-
-function closeStory() {
-  storyFrame.style.display = "none";
-  backHome.style.display = "none";
-  storyFrame.src = "about:blank";
-}
-</script> 
 </body>
 </html>
