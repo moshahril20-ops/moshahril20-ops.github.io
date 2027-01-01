@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DI SEBALIK MALAM | Kisah Misteri</title>
+<meta name="description" content="Selami dunia kisah seram, misteri dan rahsia gelap DI SEBALIK MALAM.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#050507;
+ color:#eee;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;
+ background:
+ radial-gradient(circle at 75% 20%,#41090966,transparent 40%),
+ linear-gradient(#050507aa,#000000e8);
+ pointer-events:none;z-index:-1;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:20px 7%;
+ background:#080808e8;
+ border-bottom:1px solid #8c0000;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:25px;font-weight:bold;color:#eee}
+.logo span{color:#f00}
+nav a{
+ color:#ccc;text-decoration:none;
+ margin-left:20px;font-size:14px;
+}
+nav a:hover{color:red}
+.hero{
+ min-height:590px;
+ display:flex;align-items:center;
+ padding:70px 8%;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 75% 35%,#3a151b 0%,transparent 40%),
+ linear-gradient(90deg,#030304 10%,#0d080b 55%,#020203);
+}
+.moon{
+ position:absolute;right:13%;top:60px;
+ width:200px;height:200px;border-radius:50%;
+ background:radial-gradient(circle,#ff7777,#d00 60%,#5b0000);
+ box-shadow:0 0 50px #e0000080;
+ animation:glow 4s infinite alternate;
+}
+.moon:after{
+ content:"";position:absolute;
+ width:100%;height:100%;border-radius:50%;
+ background:#100b10;
+ transform:translate(35px,-15px);
+}
+.forest{
+ position:absolute;bottom:0;left:0;width:100%;
+ height:180px;
+ background:linear-gradient(transparent,#020203),
+ repeating-linear-gradient(80deg,transparent 0 45px,#030304 46px 60px);
+ clip-path:polygon(0 60%,10% 25%,18% 60%,30% 10%,42% 65%,55% 20%,67% 60%,80% 10%,92% 65%,100% 30%,100% 100%,0 100%);
+}
+.hero-content{z-index:2;max-width:650px}
+.tag{color:#ff3434;letter-spacing:5px;font-size:12px}
+h1{
+ font-size:clamp(48px,9vw,100px);
+ line-height:.95;margin:25px 0;
+ text-shadow:0 0 20px #c00;
+}
+h1 span{color:#e00000}
+.hero p{font-size:18px;color:#ccc;line-height:1.8}
+.btn{
+ display:inline-block;margin-top:30px;
+ background:#b90000;color:white;
+ padding:16px 30px;border:1px solid red;
+ text-decoration:none;font-weight:bold;
+ box-shadow:0 0 20px #c0000066;
+ transition:.3s;
+}
+.btn:hover{background:red;transform:scale(1.04)}
+.features{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;padding:35px 6%;
+}
+.feature{
+ background:#101012;border:1px solid #3d1717;
+ padding:25px 12px;text-align:center;
+ box-shadow:inset 0 0 20px #200000;
+}
+.feature .icon{font-size:32px;color:red}
+.feature h3{margin:12px 0;color:#eee}
+.feature p{font-size:13px;color:#aaa}
+section{padding:55px 8%}
+.section-title{
+ color:#f22;font-size:34px;margin-bottom:20px;
+ text-shadow:0 0 12px #900;
+}
+.synopsis{
+ display:grid;grid-template-columns:2fr 1fr;
+ gap:30px;align-items:center;
+}
+.synopsis p{line-height:1.9;color:#bbb}
+.box{
+ border:1px solid #700;
+ background:linear-gradient(145deg,#180909,#050505);
+ padding:30px;text-align:center;
+ box-shadow:0 0 25px #65000033;
+}
+.box h3{color:#f33;margin-bottom:12px}
+footer{
+ text-align:center;padding:25px;
+ border-top:1px solid #900;
+ color:#888;font-size:13px;
+}
+@keyframes glow{
+ from{box-shadow:0 0 30px #d0000055}
+ to{box-shadow:0 0 80px #f00000aa}
+}
+@media(max-width:700px){
+ header{flex-direction:column;gap:15px}
+ nav a{margin:0 8px}
+ .hero{min-height:530px;padding:55px 7%}
+ .moon{width:130px;height:130px;right:10%;top:50px}
+ .features{grid-template-columns:repeat(2,1fr);padding:20px 5%}
+ .synopsis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DI SEBALIK <span>MALAM</span></div>
+ <nav>
+  <a href="#utama">Utama</a>
+  <a href="#cerita">Cerita</a>
+  <a href="#kategori">Kategori</a>
+  <a href="#tentang">Tentang</a>
+ </nav>
+</header>
+
+<div class="hero" id="utama">
+ <div class="moon"></div>
+ <div class="forest"></div>
+ <div class="hero-content">
+  <div class="tag">SELAMAT DATANG KE DUNIA MISTERI</div>
+  <h1>DI SEBALIK<br><span>MALAM</span></h1>
+  <p>Sebuah kisah misteri, seram dan penuh rahsia yang tersembunyi di balik kegelapan. Beranikah anda mengetahui apa yang sebenarnya berlaku?</p>
+  <a class="btn" href="/DISEBALIKMALAM/">📖 BACA CERITA →</a>
+ </div>
+</div>
+
+<div class="features" id="kategori">
+ <div class="feature">
+  <div class="icon">📖</div>
+  <h3>Kisah Menarik</h3>
+  <p>Cerita penuh emosi dan kejutan.</p>
+ </div>
+ <div class="feature">
+  <div class="icon">☠</div>
+  <h3>Suasana Seram</h3>
+  <p>Membawa anda ke dunia misteri.</p>
+ </div>
+ <div class="feature">
+  <div class="icon">★</div>
+  <h3>Kualiti Terbaik</h3>
+  <p>Kisah original yang menarik.</p>
+ </div>
+ <div class="feature">
+  <div class="icon">♛</div>
+  <h3>Sentiasa Update</h3>
+  <p>Kisah baru menanti anda.</p>
+ </div>
+</div>
+
+<section id="cerita">
+ <div class="synopsis">
+  <div>
+   <h2 class="section-title">Sinopsis</h2>
+   <p>Apabila malam tiba, segala yang tersembunyi mula terungkap...</p>
+   <p><b style="color:#f22">DI SEBALIK MALAM</b> membawa anda menyelami kisah penuh misteri, di mana kebenaran sering kali lebih menakutkan daripada kebohongan.</p>
+   <a class="btn" href="/DISEBALIKMALAM/">BACA SEKARANG →</a>
+  </div>
+  <div class="box">
+   <h3>🌑 Jangan lepaskan kisah ini!</h3>
+   <p>Setiap rahsia mempunyai kebenaran. Setiap malam menyimpan misteri.</p>
+   <a class="btn" href="/DISEBALIKMALAM/">MULA MEMBACA</a>
+  </div>
+ </div>
+</section>
+
+<section id="tentang">
+ <h2 class="section-title">Tentang Kami</h2>
+ <p style="color:#aaa;line-height:1.8">
+ DI SEBALIK MALAM ialah laman kisah misteri dan seram untuk pembaca yang sukakan cerita penuh debaran, rahsia dan kejutan.
+ </p>
+</section>
+
+<footer>
+ © 2026 DI SEBALIK MALAM · Semua Hak Cipta Terpelihara
+ <br><br>
+ Dibina dengan ❤️ oleh Mosharil20-ops
+</footer>
+
+<a href="https://araplhn.org/4/37d4a83f7b116bed4a3fcc568979dbcc" target="_blank" rel="noopener">
+  Lihat Tawaran
+</a>
+ 
+ <script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
+ 
+ <script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
+ 
+</body>
+</html>
