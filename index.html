@@ -293,6 +293,31 @@ musicButton.addEventListener("click", async function() {
 });
 </script>
 
- 
+ <iframe id="storyFrame" src="about:blank"></iframe>
+
+<button id="backHome" onclick="closeStory()">
+  ← KEMBALI
+</button>
+
+<script>
+const storyFrame = document.getElementById("storyFrame");
+const backHome = document.getElementById("backHome");
+
+document.querySelectorAll('a[href="/DISEBALIKMALAM/"]').forEach(link => {
+  link.addEventListener("click", function(event) {
+    event.preventDefault();
+
+    storyFrame.src = "/DISEBALIKMALAM/";
+    storyFrame.style.display = "block";
+    backHome.style.display = "block";
+  });
+});
+
+function closeStory() {
+  storyFrame.style.display = "none";
+  backHome.style.display = "none";
+  storyFrame.src = "about:blank";
+}
+</script> 
 </body>
 </html>
