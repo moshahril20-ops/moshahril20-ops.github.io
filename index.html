@@ -223,5 +223,51 @@ footer{
 
 <script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
 
+
+<style>
+#musicToggle {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 9999;
+  background: #850000;
+  color: white;
+  border: 1px solid red;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 18px #ff000066;
+}
+</style>
+
+<audio id="backgroundMusic" loop preload="none">
+  <source src="/horror.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" type="button">🔊 MUSIC ON</button>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicToggle");
+
+musicButton.addEventListener("click", async function() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = "🔇 MUSIC OFF";
+    } catch (error) {
+      alert("Muzik tidak dapat dimainkan. Sila periksa fail horror.mp3.");
+    }
+  } else {
+    music.pause();
+    music.currentTime = 0;
+    musicButton.textContent = "🔊 MUSIC ON";
+  }
+});
+</script>
+
+ 
 </body>
 </html>
