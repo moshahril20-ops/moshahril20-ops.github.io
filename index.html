@@ -270,7 +270,13 @@ video{
 }
 </style>
 
-<div class="winner-box">
+
+<!-- MENU -->
+<section id="menu" class="screen active">
+  <main class="panel menu-panel">
+    <h1>RUNNING MAN<br>QUIZ 2027</h1>
+
+    <div class="winner-box">
   <div class="winner-title">
     🏆 PEMENANG HADIAH RM10
   </div>
@@ -278,71 +284,9 @@ video{
   <div class="winner-list" id="winnerList"></div>
 
   <div class="winner-note">
-    PAPARAN SIMULASI • BUKAN REKOD PEMENANG SEBENAR
+    REKOD PEMENANG RM10
   </div>
-</div>
-
-<script>
-(function(){
-
-const names = [
-  "Iskandar",
-  "Aiman",
-  "Farid",
-  "Hakim",
-  "Amir",
-  "Daniel",
-  "Azman",
-  "Faiz",
-  "Haziq",
-  "Firdaus"
-  "mann"
-  "Rozana"
-  "pakmat"
-  "yoojea"
-  "chixu"
-];
-
-function randomID(){
-  return Math.floor(10000000 + Math.random()*90000000)
-    .toString().slice(0,4) + "****";
-}
-
-function showWinners(){
-
-  const list = document.getElementById("winnerList");
-  list.innerHTML = "";
-
-  const shuffled = [...names].sort(()=>Math.random()-0.5);
-
-  shuffled.slice(0,3).forEach(name=>{
-
-    const item = document.createElement("div");
-    item.className = "winner-item";
-
-    item.innerHTML = `
-      <div>
-        <div class="winner-name">👤 ${name}</div>
-        <div class="winner-id">ID: ${randomID()}</div>
-      </div>
-      <div class="winner-prize">RM10</div>
-    `;
-
-    list.appendChild(item);
-  });
-
-}
-
-showWinners();
-setInterval(showWinners,5000);
-
-})();
-</script>
-
-<!-- MENU -->
-<section id="menu" class="screen active">
-  <main class="panel menu-panel">
-    <h1>RUNNING MAN<br>QUIZ 2027</h1>
+    </div>
 
     <p class="muted intro">
       Uji ingatan anda dengan 50 soalan Running Man!
