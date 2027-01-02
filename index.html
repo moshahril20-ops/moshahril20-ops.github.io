@@ -1,391 +1,795 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ms">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DI SEBALIK MALAM | Kisah Seram & Misteri</title>
-<meta name="description" content="Masuki dunia kisah seram, misteri dan rahsia gelap. Baca koleksi cerita seram Bahasa Melayu di DI SEBALIK MALAM.">
-<meta name="theme-color" content="#080808">
-
-<!-- GOOGLE ADSENSE: KOD UTAMA -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4518504646922339" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0756c9">
+<title>Running Man Quiz 2027</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root{
+  --gold:#ffd52a;
+  --blue:#0878ef;
+  --deep:#06265d;
+  --muted:#dce9ff;
+  --panel:rgba(5,24,61,.88)
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#06265d}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  color:#fff;
+  background:linear-gradient(135deg,#086de2,#041b49)
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  min-height:100svh;
+  padding:clamp(14px,3vw,30px);
+  align-items:center;
+  justify-content:center
+}
+.screen.active{display:flex}
+
+#menu{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-image:
+    linear-gradient(180deg,rgba(2,21,62,.12),rgba(2,16,49,.5)),
+    url('assets/background-menu.png');
+  background-size:cover;
+  background-position:center 40%;
+  background-repeat:no-repeat
+}
+#menu:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,31,92,.2),transparent 50%,rgba(0,31,92,.18));
+  z-index:-1
+}
+.panel{
+  width:min(720px,100%);
+  padding:clamp(18px,3vw,30px);
+  background:var(--panel);
+  border:2px solid rgba(255,213,42,.75);
+  border-radius:24px;
+  box-shadow:0 18px 55px #00143db8,0 0 0 5px #0878ef35;
+  backdrop-filter:blur(8px)
+}
+.menu-panel{
+  width:min(470px,100%);
+  margin-top:clamp(170px,26vh,260px);
+  padding:clamp(16px,3vw,24px);
+  text-align:center
+}
+h1{
+  color:var(--gold);
+  font-size:clamp(2rem,7vw,3.4rem);
+  line-height:1.02;
+  text-align:center;
+  margin:0 0 12px;
+  text-shadow:3px 4px 0 #063b91
+}
+h2{text-align:center;margin-top:0}
+.center{text-align:center}
+.muted{color:var(--muted);line-height:1.55}
+.intro{font-size:clamp(.9rem,2vw,1rem);margin:8px 0 12px}
+.btn{
+  display:block;
+  width:100%;
+  min-height:52px;
+  padding:14px 16px;
+  margin:10px 0;
+  border:2px solid #fff4a8;
+  border-radius:16px;
+  background:linear-gradient(180deg,#ffe66a,#ffbd08);
+  color:#10234b;
+  font-weight:900;
+  font-size:1rem;
+  letter-spacing:.3px;
+  cursor:pointer;
+  box-shadow:0 5px 0 #a86b00,0 8px 18px #0005
+}
+.btn:active{transform:translateY(3px)}
+.btn.alt{
+  background:linear-gradient(180deg,#168bff,#0751c8);
+  border-color:#b9dcff;
+  color:white;
+  box-shadow:0 5px 0 #032d79,0 8px 18px #0005
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  gap:9px;
+  flex-wrap:wrap
+}
+.pill{
+  background:#183c78;
+  border:1px solid #8dbaff;
+  border-radius:30px;
+  padding:9px 13px;
+  font-weight:800;
+  font-size:.92rem
+}
+.answer{
+  width:100%;
+  min-height:50px;
+  text-align:left;
+  background:#17345f;
+  color:white;
+  border:1px solid #91b8ed;
+  border-radius:13px;
+  padding:13px 15px;
+  margin:7px 0;
+  font-size:1rem;
+  cursor:pointer
+}
+.answer:disabled{opacity:.8}
+#question{line-height:1.45}
+.win{color:#72f2bd}
+.lose{color:#ff9b9b}
+video{
+  width:100%;
+  max-height:65vh;
+  border-radius:14px;
+  background:#000
 }
 
-html {
-  scroll-behavior: smooth;
+  .video-navigation{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin:15px 0;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080808;
-  color: #eee;
+.video-arrow{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:2px solid #ffd52a;
+  background:linear-gradient(180deg,#168bff,#0751c8);
+  color:#ffd52a;
+  font-size:25px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 4px 0 #032d79,0 6px 12px #0005;
 }
 
-header {
-  padding: 20px;
-  text-align: center;
-  background: #101010;
-  border-bottom: 1px solid #681010;
+.video-arrow:active{
+  transform:scale(.9);
 }
 
-.logo {
-  color: #e32626;
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 3px;
+.arrow-icon{
+  display:inline-block;
+  font-size:28px;
+  font-weight:900;
+  color:#ffd52a;
+  text-shadow:0 2px 5px #001b50;
 }
+  
+.menu-note{font-size:.8rem;margin:12px 0 0;color:#e5efff}
 
-.logo span {
-  color: white;
-}
-
-nav {
-  margin-top: 15px;
-}
-
-nav a {
-  color: #ccc;
-  text-decoration: none;
-  margin: 0 10px;
-  font-size: 13px;
-}
-
-nav a:hover {
-  color: #ff3333;
-}
-
-.hero {
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 50px 20px;
-  background:
-    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.92)),
-    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80");
-  background-size: cover;
-  background-position: center;
-}
-
-.hero-content {
-  max-width: 700px;
-}
-
-.hero h1 {
-  font-size: 42px;
-  color: #e32626;
-  letter-spacing: 4px;
-  margin-bottom: 15px;
-  text-shadow: 0 0 20px #700000;
-}
-
-.hero p {
-  color: #ccc;
-  line-height: 1.8;
-  font-size: 16px;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 15px 28px;
-  background: #a90000;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
-  transition: .3s;
-}
-
-.button:hover {
-  background: #e32626;
-  transform: translateY(-3px);
-}
-
-section {
-  padding: 55px 20px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-.section-title {
-  text-align: center;
-  color: #e32626;
-  font-size: 25px;
-  margin-bottom: 15px;
-}
-
-.line {
-  width: 65px;
-  height: 3px;
-  background: #a90000;
-  margin: 15px auto 30px;
-}
-
-.about {
-  text-align: center;
-  color: #aaa;
-  line-height: 1.9;
-  max-width: 750px;
-  margin: auto;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 30px;
-}
-
-.card {
-  background: #141414;
-  border: 1px solid #292020;
-  padding: 25px 20px;
-  text-align: center;
-  border-radius: 8px;
-}
-
-.card .symbol {
-  font-size: 35px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  color: #e32626;
-}
-
-.card p {
-  color: #aaa;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.read-section {
-  text-align: center;
-  background: #101010;
-  border-top: 1px solid #291010;
-  border-bottom: 1px solid #291010;
-}
-
-.read-section p {
-  color: #aaa;
-  line-height: 1.8;
-}
-
-/* RUANG GOOGLE ADSENSE */
-.ad-container {
-  max-width: 970px;
-  min-height: 100px;
-  margin: 25px auto;
-  padding: 10px;
-  text-align: center;
-  overflow: hidden;
-}
-
-footer {
-  padding: 30px 15px;
-  text-align: center;
-  background: #050505;
-  color: #777;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-footer strong {
-  color: #b71919;
-}
-
-.music-btn {
-  position: fixed;
-  right: 15px;
-  bottom: 15px;
-  z-index: 100;
-  border: 1px solid #a90000;
-  background: #171717;
-  color: white;
-  border-radius: 30px;
-  padding: 12px 16px;
-  cursor: pointer;
-}
-
-@media(max-width:600px) {
-  .hero {
-    min-height: 460px;
+@media(max-width:600px){
+  .screen{padding:12px}
+  #menu{background-position:center top;background-size:auto 100%}
+  .menu-panel{
+    margin-top:clamp(210px,34vh,310px);
+    padding:15px 16px;
+    border-radius:20px
   }
-
-  .hero h1 {
-    font-size: 30px;
-  }
-
-  nav a {
-    margin: 0 6px;
-  }
+  .menu-panel h1{font-size:clamp(1.8rem,9vw,2.5rem)}
+  .intro{font-size:.86rem;margin:6px 0}
+  .btn{min-height:48px;margin:8px 0;padding:12px}
+  .panel{border-radius:19px}
+  .top{justify-content:center}
+  .pill{font-size:.82rem;padding:8px 10px}
+  #question{font-size:1.2rem}
+}
+@media(max-height:650px) and (orientation:landscape){
+  #menu{background-position:center 38%}
+  .menu-panel{margin-top:105px;max-width:410px;padding:12px 18px}
+  .menu-panel h1{font-size:2rem}
+  .intro{margin:4px 0;font-size:.82rem}
+  .btn{min-height:40px;margin:6px 0;padding:8px}
+  .menu-note{margin:5px 0}
 }
 </style>
+  
+<script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4518504646922339"
+     crossorigin="anonymous"></script>
+  
 </head>
 
 <body>
 
-<header>
-  <div class="logo">DI SEBALIK <span>MALAM</span></div>
+<!-- MENU -->
+<section id="menu" class="screen active">
+  <main class="panel menu-panel">
+    <h1>RUNNING MAN<br>QUIZ 2027</h1>
 
-  <nav>
-    <a href="https://moshahril20-ops.github.io/">Utama</a>
-    <a href="#tentang">TENTANG</a>
-    <a href="#kategori">KATEGORI</a>
-    <a href="#baca">BACA CERITA</a>
-  </nav>
-</header>
-
-<main>
-
-<div class="hero" id="utama">
-  <div class="hero-content">
-    <h1>DI SEBALIK MALAM</h1>
-
-    <p>
-      Ada kisah yang tidak sepatutnya diceritakan.
-      Ada rahsia yang lebih baik dibiarkan terkubur.
-      Namun, apabila malam semakin sunyi...
-      sesuatu mungkin sedang memerhatikan anda.
+    <p class="muted intro">
+      Uji ingatan anda dengan 50 soalan Running Man!
+      Bermula daripada mudah, kemudian sederhana dan akhirnya mencabar.
     </p>
 
-    <a class="button" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">
-      📖 BACA CERITA SEKARANG
-    </a>
-  </div>
-</div>
+    <button class="btn" onclick="startQuiz()">▶ MULA QUIZ</button>
+    <button class="btn alt" onclick="show('how')">📖 CARA BERMAIN</button>
+    <button class="btn alt" id="soundBtn" onclick="toggleSound()">🔇 SOUND: OFF</button>
+    <button class="btn alt" onclick="show('moments')">🎬 VIDEO MOMEN RUNNING MAN</button>
 
-<!-- GOOGLE ADSENSE: UNIT IKLAN -->
-<div class="ad-container">
-  <ins class="adsbygoogle"
-       style="display:block"
-       data-ad-client="ca-pub-4518504646922339"
-       data-ad-slot="9095900858"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-  <script>
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  </script>
-</div>
-
-<section id="tentang">
-  <h2 class="section-title">SELAMAT DATANG</h2>
-  <div class="line"></div>
-
-  <p class="about">
-    Selamat datang ke DI SEBALIK MALAM, sebuah dunia yang
-    menghimpunkan kisah seram, misteri dan kejadian aneh.
-    Bersedia untuk menyelami cerita yang akan membuatkan
-    anda berfikir dua kali sebelum tidur.
-  </p>
+    <p class="menu-note">15 saat setiap soalan · 50 soalan keseluruhan</p>
+  </main>
 </section>
 
-<section id="kategori">
-  <h2 class="section-title">DUNIA MISTERI</h2>
-  <div class="line"></div>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="symbol">👻</div>
-      <h3>KISAH SERAM</h3>
-      <p>
-        Kisah gangguan misteri, makhluk halus dan kejadian
-        menyeramkan yang menguji keberanian.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🌑</div>
-      <h3>MISTERI GELAP</h3>
-      <p>
-        Rahsia tersembunyi, kehilangan aneh dan kejadian
-        yang sukar dijelaskan.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🕯️</div>
-      <h3>KISAH MALAM</h3>
-      <p>
-        Cerita yang membawa anda ke tempat sunyi,
-        rumah kosong dan lorong yang menakutkan.
-      </p>
-    </div>
-
-  </div>
+<!-- CARA BERMAIN -->
+<section id="how" class="screen">
+  <main class="panel">
+    <h1>CARA BERMAIN</h1>
+    <p class="muted">1. Tekan Mula Quiz untuk memulakan cabaran.</p>
+    <p class="muted">2. Setiap soalan mempunyai had masa 15 saat.</p>
+    <p class="muted">3. Jawab 15 soalan mudah, 15 sederhana dan 20 susah.</p>
+    <p class="muted">4. Jawapan salah atau masa tamat akan menamatkan permainan.</p>
+    <p class="muted">5. Jika berjaya menjawab semua 50 soalan, ikut arahan pada skrin keputusan.</p>
+    <button class="btn alt" onclick="show('menu')">KEMBALI KE MENU</button>
+  </main>
 </section>
 
-<section class="read-section" id="baca">
-  <h2 class="section-title">BERANI UNTUK MEMBACA?</h2>
-
-  <div class="line"></div>
-
-  <p>
-    Jangan biarkan rasa ingin tahu menguasai diri.
-    Mulakan perjalanan anda dan temui kisah-kisah
-    yang menanti di sebalik malam.
-  </p>
-
-  <a class="button" href="https://moshahril20-ops.github.io/DISEBALIKMALAM/#cerita">
-    MULA MEMBACA →
-  </a>
+<!-- QUIZ -->
+<section id="quiz" class="screen">
+  <main class="panel">
+    <div class="top">
+      <span class="pill" id="progress">Soalan 1/50</span>
+      <span class="pill" id="level">Mudah</span>
+      <span class="pill" id="clock">15s</span>
+    </div>
+    <p id="score" class="muted"></p>
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <p id="feedback" class="center"></p>
+  </main>
 </section>
 
-</main>
+<!-- KEPUTUSAN -->
+<section id="result" class="screen">
+  <main class="panel center">
+    <h1 id="resultTitle"></h1>
+    <p id="resultText" class="muted"></p>
 
-<footer>
-  <strong>DI SEBALIK MALAM</strong>
-  <br>
-  Kisah Seram • Misteri • Rahsia Gelap
-  <br><br>
-  © 2027 DI SEBALIK MALAM. Hak cipta terpelihara.
-</footer>
+    <div id="prize" hidden>
+      <h2>Hadiah RM10</h2>
+      <p>ID WIN anda:</p>
+      <h1 id="winId"></h1>
+      <button class="btn" id="claim">TUNTUT MELALUI WHATSAPP</button>
+      <p class="muted">Admin akan menyemak ID anda secara manual.</p>
+    </div>
 
-<!-- MUZIK LATAR -->
-<audio id="backgroundMusic" loop>
-  <source src="/horror.mp3" type="audio/mpeg">
+    <button class="btn alt" onclick="show('menu')">KEMBALI KE MENU</button>
+  </main>
+</section>
+
+<!-- VIDEO -->
+<section id="moments" class="screen">
+  <main class="panel">
+    <h2>Video Momen Running Man</h2>
+
+    <video id="runningVideo" controls playsinline preload="metadata">
+      <source src="assets/running-man-moments.mp4" type="video/mp4">
+      Pelayar anda tidak menyokong video.
+    </video>
+
+    <div class="video-navigation">
+  <button class="video-arrow" onclick="previousVideo()" aria-label="Video sebelumnya">
+    <span class="arrow-icon">❮</span>
+  </button>
+
+  <button class="video-arrow" onclick="nextVideo()" aria-label="Video seterusnya">
+    <span class="arrow-icon">❯</span>
+  </button>
+    </div>
+
+    <p id="videoNumber" class="center muted">Video 1 / 2</p>
+
+<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/a7c51cebe3e8f80c3ddae0efd76c9446"></script>
+<div id="container-a7c51cebe3e8f80c3ddae0efd76c9446"></div>
+    
+    <button class="btn alt" onclick="show('menu')">KEMBALI</button>
+  </main>
+</section>
+
+<!-- AUDIO -->
+<audio id="menuAudio" loop preload="none">
+  <source src="assets/menu-sound.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music-btn" id="musicButton">
-  🔊 Muzik
-</button>
+<audio id="soundBetul" preload="auto">
+  <source src="assets/jawapan-betul.wav" type="audio/wav">
+</audio>
+
+<audio id="soundSalah" preload="auto">
+  <source src="assets/jawapan-salah.wav" type="audio/wav">
+</audio>
+
+  <audio id="buttonSound" preload="auto">
+  <source src="assets/button-click.wav" type="audio/wav">
+</audio>
+  
+<script src="questions.js"></script>
 
 <script>
-const music = document.getElementById("backgroundMusic");
-const musicButton = document.getElementById("musicButton");
+const ADMIN='601167877639';
+const TOTAL=50;
+const SECONDS=15;
+const COOLDOWN=120000;
 
-let playing = false;
+/*
+  GANTIKAN 119 ID CONTOH INI DENGAN ID WIN ANDA SENDIRI.
+  ID di dalam JavaScript laman statik boleh dilihat oleh pengunjung.
+*/
+const WIN_IDS=[
+  'RM10-K8P4-X9W2',
+  'RM10-Q6M9-B3T7',
+  'RM10-Z5R2-N8F6',
+  'RM10-H9V3-C7K5',
+  'RM10-P4X8-D2M9',
+  'RM10-W7B5-L9Q3',
+  'RM10-N3K6-Y8R4',
+  'RM10-C9T2-F5X7',
+  'RM10-M6Q8-P3Z5',
+  'RM10-R2W9-H7B4',
+  'RM10-X5N3-K8V6',
+  'RM10-B7F4-Q9M2',
+  'RM10-T8Y6-C3P9',
+  'RM10-L4D9-W2K7',
+  'RM10-F6Z3-R8N5',
+  'RM10-V9P2-M4X8',
+  'RM10-K3H7-T6Q9',
+  'RM10-D8W5-Z2F4',
+  'RM10-Y4C9-N7B3',
+  'RM10-G2M8-X5R6',
+  'RM10-A7K9-P2X5',
+  'RM10-B4N8-Q6W3',
+  'RM10-C9F2-L5R7',
+  'RM10-D3X8-M7K4',
+  'RM10-E6P1-Z9T5',
+  'RM10-F8Q3-B2V6',
+  'RM10-G5W9-K4N2',
+  'RM10-H2L7-X8C5',
+  'RM10-J9R4-P6M3',
+  'RM10-K6V2-D8Q5',
+  'RM10-L3B9-W5F7',
+  'RM10-M8T4-C2Y6',
+  'RM10-N5X1-R9K3',
+  'RM10-P7D6-V4L8',
+  'RM10-Q2M9-F5W3',
+  'RM10-R8C4-Y6N1',
+  'RM10-S5K7-B3X9',
+  'RM10-T9W2-L6P4',
+  'RM10-U4F8-Q1M7',
+  'RM10-V6N3-Z5C9',
+  'RM10-W2P7-K8R4',
+  'RM10-X9L5-D3T6',
+  'RM10-Y4Q8-M2B7',
+  'RM10-Z7C3-P9F5',
+  'RM10-A5M8-T2W9',
+  'RM10-B9R6-X3K7',
+  'RM10-C2V5-N8Q4',
+  'RM10-D7P3-F9L6',
+  'RM10-E4W8-K2Y5',
+  'RM10-F6X9-R3M7',
+  'RM10-G2Q5-V8B4',
+  'RM10-H9K3-C6P1',
+  'RM10-J4N7-W2X8',
+  'RM10-K8F5-M3Q9',
+  'RM10-L6T2-Y9B4',
+  'RM10-M3P8-D5V7',
+  'RM10-N9W4-X2C6',
+  'RM10-P5K1-R8F3',
+  'RM10-Q7B9-L4M2',
+  'RM10-R3X6-N8T5',
+  'RM10-S8D2-V5K9',
+  'RM10-T4M7-Q1C8',
+  'RM10-U9P3-B6W2',
+  'RM10-V2K8-F5R4',
+  'RM10-W6Q1-X9N3',
+  'RM10-X3C7-M8P5',
+  'RM10-Y8F2-T4L9',
+  'RM10-Z5N6-K3W7',
+  'RM10-A9V4-P2D8',
+  'RM10-B3T7-Q5X1',
+  'RM10-C6M2-W9K4',
+  'RM10-D8Q5-L3V7',
+  'RM10-E2X9-P6R4',
+  'RM10-F5K8-N1W3',
+  'RM10-G9P4-C2T6',
+  'RM10-H3W7-M8Q5',
+  'RM10-J6B2-X4N9',
+  'RM10-K4R8-V1P6',
+  'RM10-L9C3-T5W2',
+  'RM10-M2N7-Q8F4',
+  'RM10-N6V9-B3K5',
+  'RM10-P8X2-R4M7',
+  'RM10-Q5F9-W1C3',
+  'RM10-R7K4-M2V8',
+  'RM10-S3P6-X9B5',
+  'RM10-T8M1-C4Q7',
+  'RM10-U5W9-L2F6',
+  'RM10-V3Q8-N6K4',
+  'RM10-W9B2-P5X7',
+  'RM10-X6R4-T1M8',
+  'RM10-Y2K7-C9V5',
+  'RM10-Z8P3-F6W1',
+  'RM10-A4X9-M2Q6',
+  'RM10-B7L3-V8N5',
+  'RM10-C5Q1-R9T4',
+  'RM10-D2K8-W6P3',
+  'RM10-E9M4-X1V7',
+  'RM10-F3R6-B8Q2',
+  'RM10-G7T5-N2W9',
+  'RM10-H4P8-C6X1',
+  'RM10-J2V9-K5M3',
+  'RM10-K9Q4-R7B2',
+  'RM10-L5W1-X8C6',
+  'RM10-M7F3-P9N2',
+  'RM10-N2C8-V5K4',
+  'RM10-P4R9-B6X1',
+  'RM10-Q8T2-M5W7',
+  'RM10-R5V3-K9C6',
+  'RM10-S9X4-P2N8',
+  'RM10-T2B7-W6M5',
+  'RM10-U8K3-F1Q9',
+  'RM10-V5P2-C7R4',
+  'RM10-W3N9-X6L1',
+  'RM10-X8M4-Q2T7',
+  'RM10-Y6C1-R5P9',
+  'RM10-Z3F8-N2V6',
+  'RM10-A2R7-K9W4',
+  'RM10-B8X5-M3Q1',
+  'RM10-C4P9-T6V2',
+  'RM10-D9L3-W5K8',
+];
 
-musicButton.addEventListener("click", function() {
-  if (!playing) {
-    music.play().then(function() {
-      playing = true;
-      musicButton.textContent = "🔇 Senyapkan";
-    }).catch(function() {
-      musicButton.textContent = "Cuba lagi";
-    });
-  } else {
-    music.pause();
-    playing = false;
-    musicButton.textContent = "🔊 Muzik";
+let game=[];
+let at=0;
+let score=0;
+let left=SECONDS;
+let tick=null;
+let locked=false;
+let soundOn=false;
+
+/* TUKAR PAPARAN */
+function show(id){
+  document.querySelectorAll('.screen').forEach(x=>{
+    x.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  let audio=document.getElementById('menuAudio');
+
+  if(id==='menu' && soundOn){
+    audio.play().catch(()=>{});
+  }else if(id==='moments'){
+  audio.pause();
   }
+
+  if(id!=='moments'){
+    document.querySelector('#moments video').pause();
+  }
+}
+
+/* MUZIK MENU */
+function toggleSound(){
+  let audio=document.getElementById('menuAudio');
+  soundOn=!soundOn;
+
+  document.getElementById('soundBtn').textContent=
+    soundOn?'🔊 SOUND: ON':'🔇 SOUND: OFF';
+
+  if(soundOn){
+    audio.play().catch(()=>{
+      soundOn=false;
+      document.getElementById('soundBtn').textContent='🔇 SOUND: OFF';
+      alert('Semak fail assets/menu-sound.mp3');
+    });
+  }else{
+    audio.pause();
+  }
+}
+
+/* SOUND EFFECT JAWAPAN */
+function playSFX(id){
+  const audio=document.getElementById(id);
+
+  if(!audio)return;
+
+  audio.volume=1;
+  audio.muted=false;
+  audio.currentTime=0;
+
+  audio.play().catch(error=>{
+    console.log('Audio gagal dimainkan:',error);
+  });
+}
+
+/* ACAK SOALAN */
+function shuffle(array){
+  array=[...array];
+
+  for(let i=array.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [array[i],array[j]]=[array[j],array[i]];
+  }
+
+  return array;
+}
+
+/* MULA QUIZ */
+function startQuiz(){
+  let until=+(localStorage.getItem('rmCooldown')||0);
+  let remain=until-Date.now();
+
+  if(remain>0){
+    showNotice('Sila tunggu '+Math.ceil(remain/1000)+' saat sebelum cuba lagi.');
+    return;
+  }
+
+  if(
+    !window.QUESTION_BANK ||
+    !Array.isArray(QUESTION_BANK.easy) ||
+    !Array.isArray(QUESTION_BANK.medium) ||
+    !Array.isArray(QUESTION_BANK.hard)
+  ){
+    alert('Bank soalan tidak lengkap.');
+    return;
+  }
+
+  // Rekod soalan yang sudah dipilih
+  const used=new Set();
+
+  function takeUnique(list,total){
+    const result=shuffle(list).filter(q=>{
+      const key=q.q.trim().toLowerCase()
+        .replace(/\s+/g,' ');
+
+      if(used.has(key)) return false;
+
+      used.add(key);
+      return true;
+    });
+
+    return result.slice(0,total);
+  }
+
+  // Pilih soalan tanpa pengulangan
+  const easy=takeUnique(QUESTION_BANK.easy,15);
+  const medium=takeUnique(QUESTION_BANK.medium,15);
+  const hard=takeUnique(QUESTION_BANK.hard,20);
+
+  if(
+    easy.length<15 ||
+    medium.length<15 ||
+    hard.length<20
+  ){
+    alert('Soalan unik tidak mencukupi. Sila tambah soalan dalam questions.js.');
+    return;
+  }
+
+  game=[
+    ...easy,
+    ...medium,
+    ...hard
+  ];
+
+  at=0;
+  score=0;
+
+  show('quiz');
+  render();
+}
+
+/* PAPAR SOALAN */
+function render(){
+  clearInterval(tick);
+
+  locked=false;
+  left=SECONDS;
+
+  let q=game[at];
+
+  document.getElementById('progress').textContent=
+    `Soalan ${at+1}/${TOTAL}`;
+
+  document.getElementById('level').textContent=q.level;
+  document.getElementById('clock').textContent=left+'s';
+  document.getElementById('score').textContent='Jawapan betul: '+score;
+  document.getElementById('question').textContent=q.q;
+
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='center';
+
+  let area=document.getElementById('answers');
+  area.innerHTML='';
+
+  q.options.forEach((value,index)=>{
+    let button=document.createElement('button');
+
+    button.className='answer';
+    button.textContent=String.fromCharCode(65+index)+'. '+value;
+    button.onclick=()=>choose(index);
+
+    area.appendChild(button);
+  });
+
+  tick=setInterval(()=>{
+    left--;
+
+    document.getElementById('clock').textContent=left+'s';
+
+    if(left<=0){
+      locked=true;
+      playSFX('soundSalah');
+      finish(false,'Masa tamat.');
+    }
+  },1000);
+}
+
+/* PILIH JAWAPAN */
+function choose(index){
+  if(locked)return;
+
+  locked=true;
+  clearInterval(tick);
+
+  let q=game[at];
+
+  document.querySelectorAll('.answer').forEach(button=>{
+    button.disabled=true;
+  });
+
+  if(index!==q.correct){
+    playSFX('soundSalah');
+    finish(false,'Jawapan tidak tepat.');
+    return;
+  }
+
+  playSFX('soundBetul');
+
+  score++;
+
+  document.getElementById('feedback').textContent='✓ JAWAPAN BETUL!';
+  document.getElementById('feedback').className='center win';
+
+  setTimeout(()=>{
+    at++;
+
+    if(at===TOTAL){
+      win();
+    }else{
+      render();
+    }
+  },650);
+}
+
+/* TAMAT PERMAINAN */
+function finish(ok,reason){
+  clearInterval(tick);
+
+  localStorage.setItem('rmCooldown',Date.now()+COOLDOWN);
+
+  document.getElementById('resultTitle').textContent='PERMAINAN TAMAT';
+
+  document.getElementById('resultText').textContent=
+    reason+' Markah: '+score+'/50. Cuba lagi selepas 2 minit.';
+
+  document.getElementById('prize').hidden=true;
+
+  show('result');
+}
+
+/* BERJAYA */
+function win(){
+  clearInterval(tick);
+
+  let id=WIN_IDS[Math.floor(Math.random()*WIN_IDS.length)];
+
+  document.getElementById('resultTitle').textContent='TAHNIAH!';
+
+  document.getElementById('resultText').textContent=
+    'Anda berjaya menjawab 50 soalan daripada mudah hingga susah!';
+
+  document.getElementById('winId').textContent=id;
+  document.getElementById('prize').hidden=false;
+
+  let message=
+    `Assalamualaikum admin. Saya berjaya menjawab 50 soalan Running Man Quiz 2027. Saya ingin menuntut hadiah RM10. ID WIN: ${id}`;
+
+  document.getElementById('claim').onclick=()=>{
+    window.open(
+      'https://wa.me/'+ADMIN+'?text='+encodeURIComponent(message),
+      '_blank'
+    );
+  };
+
+  show('result');
+}
+
+// BUNYI KLIK BUTTON
+document.addEventListener('click', function(e) {
+  const button = e.target.closest('button');
+  if (!button) return;
+
+  const sound = document.getElementById('buttonSound');
+  if (!sound) return;
+
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
 });
+
+  function showNotice(message){
+  const box = document.createElement('div');
+  box.textContent = message;
+
+  Object.assign(box.style,{
+    position:'fixed',
+    top:'40%',
+    left:'10%',
+    width:'80%',
+    padding:'20px',
+    background:'#0756c9',
+    color:'white',
+    textAlign:'center',
+    borderRadius:'15px',
+    fontSize:'18px',
+    zIndex:'99999',
+    boxShadow:'0 4px 15px #000'
+  });
+
+  document.body.appendChild(box);
+
+  setTimeout(()=>box.remove(),3000);
+  }
+
+  // SENARAI VIDEO RUNNING MAN
+const runningVideos = [
+  'assets/running-man-moments.mp4',
+  'assets/running-man-moments-2.mp4',
+  'assets/running-man-moments-3.mp4',
+  'assets/running-man-moments-4.mp4',
+];
+
+let currentVideo = 0;
+
+function changeVideo(){
+  const video = document.getElementById('runningVideo');
+
+  video.pause();
+  video.src = runningVideos[currentVideo];
+  video.load();
+
+  document.getElementById('videoNumber').textContent =
+    'Video ' + (currentVideo + 1) + ' / ' + runningVideos.length;
+}
+
+function nextVideo(){
+  currentVideo = (currentVideo + 1) % runningVideos.length;
+  changeVideo();
+}
+
+function previousVideo(){
+  currentVideo =
+    (currentVideo - 1 + runningVideos.length) % runningVideos.length;
+  changeVideo();
+}
+  
 </script>
-
-<!-- ADSTERRA ASAL: KEKALKAN -->
-<script data-cfasync="false" src="https://abscloud.org/1/6b12c21de50770d4510c3acd071a2154"></script>
-
-<script data-cfasync="false" src="https://bauval.org/14/864fb0a5119956219228ac5a30b79cd8"></script>
-
+  
 </body>
 </html>
