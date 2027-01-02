@@ -210,6 +210,135 @@ video{
 
 <body>
 
+  <!-- SIMULASI PEMENANG RM10 -->
+<style>
+.winner-box{
+  background:linear-gradient(135deg,#101d32,#172b46);
+  border:1px solid #e5b43c;
+  border-radius:12px;
+  padding:15px;
+  margin:12px auto;
+  max-width:600px;
+  color:white;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+.winner-title{
+  text-align:center;
+  color:#ffd45c;
+  font-size:18px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+.winner-list{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.winner-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#203650;
+  padding:11px;
+  border-radius:8px;
+  animation:winnerFade .5s ease;
+}
+.winner-name{
+  font-weight:bold;
+  font-size:14px;
+}
+.winner-id{
+  color:#aabbd0;
+  font-size:11px;
+  margin-top:4px;
+}
+.winner-prize{
+  color:#65ed9a;
+  font-size:17px;
+  font-weight:bold;
+}
+.winner-note{
+  text-align:center;
+  color:#9aabc0;
+  font-size:10px;
+  margin-top:12px;
+}
+@keyframes winnerFade{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+
+<div class="winner-box">
+  <div class="winner-title">
+    🏆 PEMENANG HADIAH RM10
+  </div>
+
+  <div class="winner-list" id="winnerList"></div>
+
+  <div class="winner-note">
+    PAPARAN SIMULASI • BUKAN REKOD PEMENANG SEBENAR
+  </div>
+</div>
+
+<script>
+(function(){
+
+const names = [
+  "Iskandar",
+  "Aiman",
+  "Farid",
+  "Hakim",
+  "Amir",
+  "Daniel",
+  "Azman",
+  "Faiz",
+  "Haziq",
+  "Firdaus"
+  "mann"
+  "Rozana"
+  "pakmat"
+  "yoojea"
+  "chixu"
+];
+
+function randomID(){
+  return Math.floor(10000000 + Math.random()*90000000)
+    .toString().slice(0,4) + "****";
+}
+
+function showWinners(){
+
+  const list = document.getElementById("winnerList");
+  list.innerHTML = "";
+
+  const shuffled = [...names].sort(()=>Math.random()-0.5);
+
+  shuffled.slice(0,3).forEach(name=>{
+
+    const item = document.createElement("div");
+    item.className = "winner-item";
+
+    item.innerHTML = `
+      <div>
+        <div class="winner-name">👤 ${name}</div>
+        <div class="winner-id">ID: ${randomID()}</div>
+      </div>
+      <div class="winner-prize">RM10</div>
+    `;
+
+    list.appendChild(item);
+  });
+
+}
+
+showWinners();
+setInterval(showWinners,5000);
+
+})();
+</script>
+
 <!-- MENU -->
 <section id="menu" class="screen active">
   <main class="panel menu-panel">
